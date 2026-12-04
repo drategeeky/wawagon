@@ -425,13 +425,13 @@ body.drawer-open {
 }
 
 .section--description {
-  min-height: clamp(460px, 74vh, 660px);
+  min-height: calc(82vh - var(--banner-height));
   padding-top: 72px;
   padding-bottom: 72px;
 }
 
 .section--download {
-  min-height: clamp(340px, 50vh, 480px);
+  min-height: 62vh;
   padding-top: 72px;
   padding-bottom: 96px;
   border-top: 1px solid var(--surface-hairline);
@@ -594,7 +594,7 @@ body.drawer-open {
 
 /* Footer */
 .footer {
-  padding: 24px;
+  padding: 24px 24px 86px;
   text-align: center;
   font-size: 13px;
   color: var(--ink-muted);
@@ -605,11 +605,61 @@ body.drawer-open {
   margin: 0;
 }
 
+/* --------------------------------------------------------------------------
+   Bottom Scroll-Driven Wagon Train
+   -------------------------------------------------------------------------- */
+
+.train-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  height: 70px;
+  overflow: hidden;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 10px;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.42) 62%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.train-track {
+  display: flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+.train-wagon {
+  display: block;
+  width: 62px;
+  height: auto;
+  flex-shrink: 0;
+  user-select: none;
+  filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.5));
+}
+
+.train-junction {
+  display: block;
+  width: 14px;
+  height: 5px;
+  margin-bottom: 19px;
+  flex-shrink: 0;
+  background-color: var(--brand-red);
+  filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.45));
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 28px;
+  bottom: 84px;
   z-index: 300;
   transform: translateX(-50%) translateY(16px);
   padding: 12px 20px;
@@ -670,12 +720,31 @@ body.drawer-open {
   }
 
   .section--description {
-    min-height: clamp(420px, 68vh, 560px);
+    min-height: calc(78vh - var(--banner-height));
   }
 
   .section--download {
-    min-height: clamp(300px, 46vh, 420px);
+    min-height: 56vh;
     padding-bottom: 72px;
+  }
+
+  .footer {
+    padding-bottom: 74px;
+  }
+
+  .train-bar {
+    height: 58px;
+    padding-bottom: 8px;
+  }
+
+  .train-wagon {
+    width: 48px;
+  }
+
+  .train-junction {
+    width: 10px;
+    height: 4px;
+    margin-bottom: 15px;
   }
 
   .store-buttons {

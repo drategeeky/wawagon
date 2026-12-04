@@ -58,6 +58,7 @@
   const langCurrentCode = document.getElementById("langCurrentCode");
   const langOptions = document.querySelectorAll(".lang-dropdown__option");
   const storeButtons = document.querySelectorAll(".store-btn");
+  const trainTrack = document.getElementById("trainTrack");
   const toast = document.getElementById("toast");
   const yearEl = document.getElementById("year");
 
@@ -282,14 +283,79 @@
   });
 
   /* ------------------------------------------------------------------------
-     Banner Elevation on Scroll
+     Banner Elevation & Scroll-Driven Wagon Train
      ------------------------------------------------------------------------ */
+  let trainWagonWidth = 62;
+  let trainTotalWidth = 0;
+  let trainRafId = null;
+
+  function buildTrain() {
+    if (!trainTrack) return;
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const isMobile = vw <= 600;
+    const wagonW = isMobile ? 48 : 62;
+    const junctionW = isMobile ? 10 : 14;
+    const unitW = wagonW + junctionW;
+    const count = Math.ceil(vw / unitW) + 2;
+
+    trainWagonWidth = wagonW;
+    trainTotalWidth = count * wagonW + (count - 1) * junctionW;
+
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      if (i > 0) {
+        const junction = document.createElement("span");
+        junction.className = "train-junction";
+        fragment.appendChild(junction);
+      }
+      const wagon = document.createElement("img");
+      wagon.src = "assets/logo-wagon-red.png";
+      wagon.alt = "";
+      wagon.className = "train-wagon";
+      wagon.width = 240;
+      wagon.height = 173;
+      wagon.decoding = "async";
+      fragment.appendChild(wagon);
+    }
+
+    trainTrack.textContent = "";
+    trainTrack.appendChild(fragment);
+    updateTrainPosition();
+  }
+
+  function updateTrainPosition() {
+    if (!trainTrack || trainTotalWidth === 0) return;
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const maxScroll = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+    const progress =
+      maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+
+    // At scroll 0 (top): only 1 lead wagon is visible at the left edge [0 .. wagonW].
+    // At scroll 1 (bottom): lead wagon reaches the right edge [vw - wagonW .. vw],
+    // filling the full viewport width with connected wagons in series.
+    const visibleRightEdge = trainWagonWidth + progress * (vw - trainWagonWidth);
+    const translateX = visibleRightEdge - trainTotalWidth;
+    trainTrack.style.transform = `translate3d(${translateX.toFixed(2)}px, 0, 0)`;
+  }
+
   function handleScroll() {
-    if (!banner) return;
-    banner.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (banner) {
+      banner.classList.toggle("is-scrolled", window.scrollY > 8);
+    }
+    if (trainRafId === null) {
+      trainRafId = window.requestAnimationFrame(() => {
+        trainRafId = null;
+        updateTrainPosition();
+      });
+    }
   }
 
   window.addEventListener("scroll", handleScroll, { passive: true });
+  window.addEventListener("resize", buildTrain);
+  buildTrain();
   handleScroll();
 
   /* ------------------------------------------------------------------------
