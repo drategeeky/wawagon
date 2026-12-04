@@ -42,7 +42,8 @@
     }
   };
 
-  const STORAGE_KEY = "wawagon_lang";
+  const STORAGE_KEY = "wawagon_user_lang";
+  const LEGACY_STORAGE_KEY = "wawagon_lang";
   let currentLang = "en";
 
   const banner = document.querySelector(".banner");
@@ -170,6 +171,7 @@
   function initLanguage() {
     let saved = null;
     try {
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
       saved = localStorage.getItem(STORAGE_KEY);
     } catch {
       saved = null;
