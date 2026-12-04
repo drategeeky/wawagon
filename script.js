@@ -58,6 +58,7 @@
   const langCurrentCode = document.getElementById("langCurrentCode");
   const langOptions = document.querySelectorAll(".lang-dropdown__option");
   const storeButtons = document.querySelectorAll(".store-btn");
+  const trainBar = document.querySelector(".train-bar");
   const trainTrack = document.getElementById("trainTrack");
   const toast = document.getElementById("toast");
   const yearEl = document.getElementById("year");
@@ -285,7 +286,6 @@
   /* ------------------------------------------------------------------------
      Banner Elevation & Scroll-Driven Wagon Train
      ------------------------------------------------------------------------ */
-  let trainWagonWidth = 62;
   let trainTotalWidth = 0;
   let trainRafId = null;
 
@@ -298,7 +298,6 @@
     const unitW = wagonW + junctionW;
     const count = Math.ceil(vw / unitW) + 2;
 
-    trainWagonWidth = wagonW;
     trainTotalWidth = count * wagonW + (count - 1) * junctionW;
 
     const fragment = document.createDocumentFragment();
@@ -333,12 +332,16 @@
     const progress =
       maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
 
-    // At scroll 0 (top): only 1 lead wagon is visible at the left edge [0 .. wagonW].
-    // At scroll 1 (bottom): lead wagon reaches the right edge [vw - wagonW .. vw],
-    // filling the full viewport width with connected wagons in series.
-    const visibleRightEdge = trainWagonWidth + progress * (vw - trainWagonWidth);
+    // At scroll 0 (top): no wagon is shown yet (train sits just off the left edge).
+    // As the user scrolls down: train enters smoothly from left to right until
+    // filling the full viewport width with connected wagons at the bottom.
+    const visibleRightEdge = progress * vw;
     const translateX = visibleRightEdge - trainTotalWidth;
     trainTrack.style.transform = `translate3d(${translateX.toFixed(2)}px, 0, 0)`;
+
+    if (trainBar) {
+      trainBar.style.opacity = String(Math.min(1, progress * 14));
+    }
   }
 
   function handleScroll() {
