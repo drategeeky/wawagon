@@ -425,13 +425,19 @@ body.drawer-open {
 }
 
 .section--description {
-  min-height: calc(82vh - var(--banner-height));
+  min-height: clamp(440px, calc(76vh - var(--banner-height)), 640px);
   padding-top: 72px;
   padding-bottom: 72px;
 }
 
+.section--how {
+  padding-top: 84px;
+  padding-bottom: 92px;
+  border-top: 1px solid var(--surface-hairline);
+}
+
 .section--download {
-  min-height: 62vh;
+  min-height: clamp(320px, 48vh, 460px);
   padding-top: 72px;
   padding-bottom: 96px;
   border-top: 1px solid var(--surface-hairline);
@@ -442,6 +448,10 @@ body.drawer-open {
   max-width: 780px;
   margin: 0 auto;
   text-align: center;
+}
+
+.container--wide {
+  max-width: 1040px;
 }
 
 .hero-title {
@@ -500,6 +510,69 @@ body.drawer-open {
   50% {
     transform: translateY(3px);
   }
+}
+
+/* How It Works Section */
+.section-title {
+  margin: 0 0 48px;
+  font-size: clamp(1.95rem, 4.4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.steps-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  text-align: left;
+}
+
+.step-card {
+  padding: 32px 26px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(210, 51, 65, 0.14);
+  box-shadow: 0 14px 34px rgba(138, 24, 37, 0.08);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.step-card__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background-color: var(--brand-red);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(210, 51, 65, 0.28);
+}
+
+.step-card__title {
+  margin: 4px 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.step-card__text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
 }
 
 /* Download Section */
@@ -684,6 +757,14 @@ body.drawer-open {
 /* --------------------------------------------------------------------------
    Responsive Adjustments
    -------------------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
 
 @media (max-width: 600px) {
   :root {

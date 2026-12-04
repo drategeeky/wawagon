@@ -6,11 +6,22 @@
       menu_close: "Close menu",
       lang_choose: "Choose language",
       nav_description: "About",
+      nav_how: "How it works",
       nav_download: "Download",
       headline: "You don’t need to catch a train to meet someone special.",
       description:
         "Wawagon is the dating app designed for real connections, without the awkward rush. Discover people around you, spark genuine conversations, and let the right encounter happen naturally — right from your phone.",
       scroll_label: "Get the app",
+      how_title: "How it works?",
+      step1_title: "Create your profile",
+      step1_text:
+        "Share who you are in a few minutes with your best photos, a short bio, and what makes you tick. No endless forms, just the real you.",
+      step2_title: "Discover people nearby",
+      step2_text:
+        "Browse genuine profiles around you at your own pace. When the feeling is mutual, Wawagon connects you instantly so nobody misses a chance.",
+      step3_title: "Chat and meet up",
+      step3_text:
+        "Break the ice naturally with simple, pressure-free messaging, then take your conversation offline whenever you’re both ready.",
       download_title: "Available on iOS & Android",
       download_subtitle: "Download Wawagon for free and meet someone special today.",
       appstore_sub: "Download on the",
@@ -26,11 +37,22 @@
       menu_close: "Fermer le menu",
       lang_choose: "Choisir la langue",
       nav_description: "À propos",
+      nav_how: "Comment ça marche",
       nav_download: "Télécharger",
       headline: "Pas besoin de prendre le train pour faire une belle rencontre.",
       description:
         "Wawagon est l'application de rencontre pensée pour des connexions sincères, sans précipitation. Découvrez des personnes près de chez vous, engagez des conversations authentiques et laissez la bonne rencontre opérer naturellement.",
       scroll_label: "Télécharger l'application",
+      how_title: "Comment ça marche ?",
+      step1_title: "Créez votre profil",
+      step1_text:
+        "Présentez-vous en quelques minutes avec vos plus belles photos, une courte bio et ce qui vous fait vibrer. Pas de formulaires interminables, juste vous.",
+      step2_title: "Découvrez qui est autour de vous",
+      step2_text:
+        "Parcourez des profils authentiques près de chez vous, à votre rythme. Quand l'envie est réciproque, Wawagon vous met en relation instantanément.",
+      step3_title: "Discutez et rencontrez-vous",
+      step3_text:
+        "Brisez la glace naturellement grâce à une messagerie simple et sans pression, puis poursuivez la conversation en vrai dès que vous êtes prêts.",
       download_title: "Disponible sur iOS et Android",
       download_subtitle: "Téléchargez Wawagon gratuitement et faites une belle rencontre dès aujourd'hui.",
       appstore_sub: "Télécharger dans",
