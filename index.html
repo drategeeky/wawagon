@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wawagon</title>
+  <meta name="description" content="Wawagon — You don't need to catch a train to meet someone special. Available on iOS and Android." />
+  <link rel="icon" type="image/png" href="assets/logo-icon-inversed.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <!-- Full-red top banner with hamburger menu (left), inversed white wagon logo (center), and FR/EN flag chooser (right) -->
+  <header class="banner" role="banner">
+    <div class="banner__inner">
+      <!-- Left: Hamburger Menu Button -->
+      <div class="banner__left">
+        <button
+          type="button"
+          class="hamburger"
+          id="menuToggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="navDrawer"
+        >
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+
+      <!-- Center: Inversed Logo (red banner background + pure white wagon) -->
+      <div class="banner__center">
+        <a href="#top" class="banner__logo-link" aria-label="Wawagon home">
+          <img
+            src="assets/logo-icon-white.png"
+            alt="Wawagon logo"
+            class="banner__logo"
+            width="600"
+            height="438"
+          />
+        </a>
+      </div>
+
+      <!-- Right: Language Chooser (FR French flag / EN UK flag) -->
+      <div class="banner__right">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button
+            type="button"
+            class="lang-switch__btn"
+            data-lang="fr"
+            aria-pressed="false"
+            aria-label="Français"
+          >
+            <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
+              <rect width="1" height="2" x="0" fill="#002654" />
+              <rect width="1" height="2" x="1" fill="#FFFFFF" />
+              <rect width="1" height="2" x="2" fill="#CE1126" />
+            </svg>
+            <span class="lang-switch__code">FR</span>
+          </button>
+
+          <button
+            type="button"
+            class="lang-switch__btn is-active"
+            data-lang="en"
+            aria-pressed="true"
+            aria-label="English"
+          >
+            <svg class="flag-icon" viewBox="0 0 60 40" aria-hidden="true">
+              <clipPath id="uk-clip">
+                <rect width="60" height="40" />
+              </clipPath>
+              <g clip-path="url(#uk-clip)">
+                <rect width="60" height="40" fill="#012169" />
+                <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8" />
+                <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4" />
+                <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="13" />
+                <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7.5" />
+              </g>
+            </svg>
+            <span class="lang-switch__code">EN</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <nav class="drawer" id="navDrawer" aria-label="Main navigation" aria-hidden="true">
+    <div class="drawer__header">
+      <img
+        src="assets/logo-icon-white.png"
+        alt="Wawagon"
+        class="drawer__logo"
+        width="600"
+        height="438"
+      />
+      <button
+        type="button"
+        class="drawer__close"
+        id="menuClose"
+        aria-label="Close menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <ul class="drawer__links">
+      <li>
+        <a href="#description" class="drawer__link" data-i18n="nav_description">About</a>
+      </li>
+      <li>
+        <a href="#download" class="drawer__link" data-i18n="nav_download">Download</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Single-Page Scrollable Content -->
+  <main class="page">
+    <!-- Description Section -->
+    <section class="section section--description" id="description" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 class="hero-title" id="hero-title" data-i18n="headline">
+          You don’t need to catch a train to meet someone special.
+        </h1>
+        <p class="hero-description" data-i18n="description">
+          Wawagon is the dating app designed for real connections, without the awkward rush. Discover people around you, spark genuine conversations, and let the right encounter happen naturally — right from your phone.
+        </p>
+
+        <a href="#download" class="scroll-cue" aria-label="Scroll to download buttons">
+          <span data-i18n="scroll_label">Get the app</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Download Section (App Store + Google Play) -->
+    <section class="section section--download" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <h2 class="download-title" id="download-title" data-i18n="download_title">
+          Available on iOS &amp; Android
+        </h2>
+        <p class="download-subtitle" data-i18n="download_subtitle">
+          Download Wawagon for free and meet someone special today.
+        </p>
+
+        <div class="store-buttons">
+          <!-- Replace href="#" with your live Apple App Store URL -->
+          <a
+            href="#app-store"
+            class="store-btn"
+            data-store="appstore"
+            aria-label="Download on the App Store"
+          >
+            <svg class="store-btn__icon store-btn__icon--apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z" />
+            </svg>
+            <span class="store-btn__text">
+              <span class="store-btn__small" data-i18n="appstore_sub">Download on the</span>
+              <span class="store-btn__large" data-i18n="appstore_name">App Store</span>
+            </span>
+          </a>
+
+          <!-- Replace href="#" with your live Google Play URL -->
+          <a
+            href="#google-play"
+            class="store-btn"
+            data-store="googleplay"
+            aria-label="Get it on Google Play"
+          >
+            <svg class="store-btn__icon store-btn__icon--play" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.51.23-.96.61-1.22z" />
+              <path fill="#34A853" d="M17.305 8.488L13.793 12 3.61 1.814c.38-.26.87-.32 1.35-.05l12.345 6.724z" />
+              <path fill="#FBBC04" d="M20.43 10.67c.76.42.76 1.54 0 1.96l-3.125 1.7L13.793 12l3.512-3.512 3.125 2.182z" />
+              <path fill="#EA4335" d="M13.793 12l3.512 3.512-12.345 6.724c-.48.27-.97.21-1.35-.05L13.793 12z" />
+            </svg>
+            <span class="store-btn__text">
+              <span class="store-btn__small" data-i18n="googleplay_sub">Get it on</span>
+              <span class="store-btn__large" data-i18n="googleplay_name">Google Play</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> Wawagon</p>
+  </footer>
+
+  <!-- Subtle toast feedback if placeholder store link is clicked -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
