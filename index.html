@@ -44,45 +44,81 @@
         </a>
       </div>
 
-      <!-- Right: Language Chooser (FR French flag / EN UK flag) -->
+      <!-- Right: Language Dropdown Chooser (FR French flag / EN UK flag) -->
       <div class="banner__right">
-        <div class="lang-switch" role="group" aria-label="Language selector">
+        <div class="lang-dropdown" id="langDropdown">
           <button
             type="button"
-            class="lang-switch__btn"
-            data-lang="fr"
-            aria-pressed="false"
-            aria-label="Français"
+            class="lang-dropdown__trigger"
+            id="langTrigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="langMenu"
+            aria-label="Choose language"
           >
-            <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
-              <rect width="1" height="2" x="0" fill="#002654" />
-              <rect width="1" height="2" x="1" fill="#FFFFFF" />
-              <rect width="1" height="2" x="2" fill="#CE1126" />
+            <span class="lang-dropdown__current-flag" id="langCurrentFlag" aria-hidden="true">
+              <svg class="flag-icon" viewBox="0 0 60 40">
+                <clipPath id="uk-clip-trigger">
+                  <rect width="60" height="40" />
+                </clipPath>
+                <g clip-path="url(#uk-clip-trigger)">
+                  <rect width="60" height="40" fill="#012169" />
+                  <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8" />
+                  <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4" />
+                  <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="13" />
+                  <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7.5" />
+                </g>
+              </svg>
+            </span>
+            <span class="lang-dropdown__current-code" id="langCurrentCode">EN</span>
+            <svg class="lang-dropdown__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5" />
             </svg>
-            <span class="lang-switch__code">FR</span>
           </button>
 
-          <button
-            type="button"
-            class="lang-switch__btn is-active"
-            data-lang="en"
-            aria-pressed="true"
-            aria-label="English"
-          >
-            <svg class="flag-icon" viewBox="0 0 60 40" aria-hidden="true">
-              <clipPath id="uk-clip">
-                <rect width="60" height="40" />
-              </clipPath>
-              <g clip-path="url(#uk-clip)">
-                <rect width="60" height="40" fill="#012169" />
-                <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8" />
-                <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4" />
-                <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="13" />
-                <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7.5" />
-              </g>
-            </svg>
-            <span class="lang-switch__code">EN</span>
-          </button>
+          <ul class="lang-dropdown__menu" id="langMenu" role="listbox" aria-label="Language" hidden>
+            <li role="none">
+              <button
+                type="button"
+                class="lang-dropdown__option"
+                role="option"
+                data-lang="fr"
+                aria-selected="false"
+              >
+                <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
+                  <rect width="1" height="2" x="0" fill="#002654" />
+                  <rect width="1" height="2" x="1" fill="#FFFFFF" />
+                  <rect width="1" height="2" x="2" fill="#CE1126" />
+                </svg>
+                <span class="lang-dropdown__label">Français</span>
+                <span class="lang-dropdown__tag">FR</span>
+              </button>
+            </li>
+            <li role="none">
+              <button
+                type="button"
+                class="lang-dropdown__option is-active"
+                role="option"
+                data-lang="en"
+                aria-selected="true"
+              >
+                <svg class="flag-icon" viewBox="0 0 60 40" aria-hidden="true">
+                  <clipPath id="uk-clip-opt">
+                    <rect width="60" height="40" />
+                  </clipPath>
+                  <g clip-path="url(#uk-clip-opt)">
+                    <rect width="60" height="40" fill="#012169" />
+                    <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8" />
+                    <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4" />
+                    <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="13" />
+                    <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7.5" />
+                  </g>
+                </svg>
+                <span class="lang-dropdown__label">English</span>
+                <span class="lang-dropdown__tag">EN</span>
+              </button>
+            </li>
+          </ul>
         </div>
       </div>
     </div>

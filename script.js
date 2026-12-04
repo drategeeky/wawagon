@@ -4,6 +4,7 @@
       page_title: "Wawagon",
       menu_open: "Open menu",
       menu_close: "Close menu",
+      lang_choose: "Choose language",
       nav_description: "About",
       nav_download: "Download",
       headline: "You don’t need to catch a train to meet someone special.",
@@ -23,6 +24,7 @@
       page_title: "Wawagon",
       menu_open: "Ouvrir le menu",
       menu_close: "Fermer le menu",
+      lang_choose: "Choisir la langue",
       nav_description: "À propos",
       nav_download: "Télécharger",
       headline: "Pas besoin de prendre le train pour faire une belle rencontre.",
@@ -49,10 +51,35 @@
   const navDrawer = document.getElementById("navDrawer");
   const drawerBackdrop = document.getElementById("drawerBackdrop");
   const drawerLinks = document.querySelectorAll(".drawer__link");
-  const langButtons = document.querySelectorAll(".lang-switch__btn");
+  const langDropdown = document.getElementById("langDropdown");
+  const langTrigger = document.getElementById("langTrigger");
+  const langMenu = document.getElementById("langMenu");
+  const langCurrentFlag = document.getElementById("langCurrentFlag");
+  const langCurrentCode = document.getElementById("langCurrentCode");
+  const langOptions = document.querySelectorAll(".lang-dropdown__option");
   const storeButtons = document.querySelectorAll(".store-btn");
   const toast = document.getElementById("toast");
   const yearEl = document.getElementById("year");
+
+  const flagMarkup = {
+    fr: `<svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
+      <rect width="1" height="2" x="0" fill="#002654" />
+      <rect width="1" height="2" x="1" fill="#FFFFFF" />
+      <rect width="1" height="2" x="2" fill="#CE1126" />
+    </svg>`,
+    en: `<svg class="flag-icon" viewBox="0 0 60 40" aria-hidden="true">
+      <clipPath id="uk-clip-trigger">
+        <rect width="60" height="40" />
+      </clipPath>
+      <g clip-path="url(#uk-clip-trigger)">
+        <rect width="60" height="40" fill="#012169" />
+        <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8" />
+        <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4" />
+        <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="13" />
+        <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7.5" />
+      </g>
+    </svg>`
+  };
 
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
@@ -84,10 +111,20 @@
       menuClose.setAttribute("aria-label", dict.menu_close);
     }
 
-    langButtons.forEach((btn) => {
+    if (langTrigger) {
+      langTrigger.setAttribute("aria-label", dict.lang_choose);
+    }
+    if (langCurrentFlag) {
+      langCurrentFlag.innerHTML = flagMarkup[safeLang];
+    }
+    if (langCurrentCode) {
+      langCurrentCode.textContent = safeLang.toUpperCase();
+    }
+
+    langOptions.forEach((btn) => {
       const isMatch = btn.getAttribute("data-lang") === safeLang;
       btn.classList.toggle("is-active", isMatch);
-      btn.setAttribute("aria-pressed", String(isMatch));
+      btn.setAttribute("aria-selected", String(isMatch));
     });
 
     try {
@@ -95,6 +132,26 @@
     } catch {
       // Ignore storage access restrictions (e.g. private file:// contexts)
     }
+  }
+
+  function openLangMenu() {
+    if (!langMenu || !langTrigger) return;
+    langMenu.hidden = false;
+    requestAnimationFrame(() => {
+      langMenu.classList.add("is-open");
+    });
+    langTrigger.setAttribute("aria-expanded", "true");
+  }
+
+  function closeLangMenu() {
+    if (!langMenu || !langTrigger) return;
+    langMenu.classList.remove("is-open");
+    langTrigger.setAttribute("aria-expanded", "false");
+    window.setTimeout(() => {
+      if (!langMenu.classList.contains("is-open")) {
+        langMenu.hidden = true;
+      }
+    }, 180);
   }
 
   function initLanguage() {
@@ -112,13 +169,37 @@
     }
   }
 
-  langButtons.forEach((btn) => {
+  if (langTrigger) {
+    langTrigger.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const isOpen = langMenu && langMenu.classList.contains("is-open");
+      if (isOpen) {
+        closeLangMenu();
+      } else {
+        openLangMenu();
+      }
+    });
+  }
+
+  langOptions.forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetLang = btn.getAttribute("data-lang");
       if (targetLang && targetLang !== currentLang) {
         applyLanguage(targetLang);
       }
+      closeLangMenu();
     });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      langDropdown &&
+      langMenu &&
+      langMenu.classList.contains("is-open") &&
+      !langDropdown.contains(event.target)
+    ) {
+      closeLangMenu();
+    }
   });
 
   /* ------------------------------------------------------------------------
@@ -177,9 +258,15 @@
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && navDrawer && navDrawer.classList.contains("is-open")) {
-      closeDrawer();
-      if (menuToggle) menuToggle.focus();
+    if (event.key === "Escape") {
+      if (navDrawer && navDrawer.classList.contains("is-open")) {
+        closeDrawer();
+        if (menuToggle) menuToggle.focus();
+      }
+      if (langMenu && langMenu.classList.contains("is-open")) {
+        closeLangMenu();
+        if (langTrigger) langTrigger.focus();
+      }
     }
   });
 
