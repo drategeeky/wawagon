@@ -88,7 +88,16 @@
   /* ------------------------------------------------------------------------
      Language Switching (FR / EN)
      ------------------------------------------------------------------------ */
-  function applyLanguage(lang) {
+  function detectBrowserLanguage() {
+    const candidates =
+      Array.isArray(navigator.languages) && navigator.languages.length > 0
+        ? navigator.languages
+        : [navigator.language || ""];
+    const primary = String(candidates[0] || "").toLowerCase();
+    return primary.startsWith("fr") ? "fr" : "en";
+  }
+
+  function applyLanguage(lang, { persist = false } = {}) {
     const safeLang = translations[lang] ? lang : "en";
     currentLang = safeLang;
     const dict = translations[safeLang];
@@ -127,10 +136,12 @@
       btn.setAttribute("aria-selected", String(isMatch));
     });
 
-    try {
-      localStorage.setItem(STORAGE_KEY, safeLang);
-    } catch {
-      // Ignore storage access restrictions (e.g. private file:// contexts)
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, safeLang);
+      } catch {
+        // Ignore storage access restrictions (e.g. private file:// contexts)
+      }
     }
   }
 
@@ -165,7 +176,7 @@
     if (saved && translations[saved]) {
       applyLanguage(saved);
     } else {
-      applyLanguage("en");
+      applyLanguage(detectBrowserLanguage());
     }
   }
 
@@ -184,8 +195,8 @@
   langOptions.forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetLang = btn.getAttribute("data-lang");
-      if (targetLang && targetLang !== currentLang) {
-        applyLanguage(targetLang);
+      if (targetLang) {
+        applyLanguage(targetLang, { persist: true });
       }
       closeLangMenu();
     });
