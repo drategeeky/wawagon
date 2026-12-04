@@ -69,7 +69,6 @@
   let currentLang = "en";
 
   const banner = document.querySelector(".banner");
-  const logoLink = document.querySelector(".banner__logo-link");
   const menuToggle = document.getElementById("menuToggle");
   const menuClose = document.getElementById("menuClose");
   const navDrawer = document.getElementById("navDrawer");
@@ -422,17 +421,15 @@
     });
   });
 
-  if (logoLink) {
-    logoLink.addEventListener("click", (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-        return;
-      }
-      event.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (window.location.protocol !== "file:") {
-        window.history.replaceState(null, "", "/");
-      }
-    });
+  window.addEventListener("pageshow", () => {
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+      handleScroll();
+    }
+  });
+
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
   }
 
   initLanguage();
