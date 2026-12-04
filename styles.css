@@ -481,7 +481,7 @@ body.drawer-open {
   border-radius: 999px;
   border: 1px solid rgba(210, 51, 65, 0.28);
   background: rgba(255, 255, 255, 0.72);
-  color: var(--brand-red-deep);
+  color: var(--brand-red);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -716,7 +716,6 @@ body.drawer-open {
   height: auto;
   flex-shrink: 0;
   user-select: none;
-  filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.5));
 }
 
 .train-junction {
@@ -726,7 +725,6 @@ body.drawer-open {
   margin-bottom: 19px;
   flex-shrink: 0;
   background-color: var(--brand-red);
-  filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.45));
 }
 
 /* Toast Notification */
