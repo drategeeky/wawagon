@@ -15,8 +15,14 @@
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
     }
+    try {
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      if (navEntry && navEntry.type === "reload" && location.hash && location.protocol !== "file:") {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    } catch (e) {}
     if (!location.hash) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
   </script>
 </head>

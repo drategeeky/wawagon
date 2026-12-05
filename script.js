@@ -422,6 +422,22 @@
     });
   });
 
+  /* Smooth-scroll internal section links without leaving #hash in the URL */
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    if (link.classList.contains("store-btn")) return;
+    link.addEventListener("click", (event) => {
+      const targetId = link.getAttribute("href");
+      if (!targetId || targetId === "#") return;
+      const target = document.querySelector(targetId);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+      if (window.location.protocol !== "file:" && window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    });
+  });
+
   if (logoLink) {
     logoLink.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
@@ -435,16 +451,30 @@
     });
   }
 
-  window.addEventListener("pageshow", () => {
-    if (!window.location.hash) {
-      window.scrollTo(0, 0);
-      handleScroll();
+  function forceScrollTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    if (banner) {
+      banner.classList.remove("is-scrolled");
     }
+    updateTrainPosition();
+  }
+
+  function resetToTopIfNoHash() {
+    if (!window.location.hash) {
+      forceScrollTop();
+      requestAnimationFrame(forceScrollTop);
+    }
+  }
+
+  window.addEventListener("beforeunload", () => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   });
 
-  if (!window.location.hash) {
-    window.scrollTo(0, 0);
-  }
+  window.addEventListener("load", resetToTopIfNoHash);
+  window.addEventListener("pageshow", resetToTopIfNoHash);
+  resetToTopIfNoHash();
 
   initLanguage();
 })();
