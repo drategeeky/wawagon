@@ -21,9 +21,9 @@
         "Our algorithm connects you with people nearby who share the closest goal to yours. If the feeling is mutual, it’s a match!",
       board_departures: "DEPARTURES",
       board_arrivals: "ARRIVALS",
-      step3_title: "Beat the clock",
+      step3_title: "Enjoy the ride",
       step3_text:
-        "Every match comes with a timer tailored to your goals. Chat and plan your meetup before time runs out, because every train ride has its stop.",
+        "Each match comes with its own window of time, shaped around your goals. Take a moment to chat and plan to meet along the way, after all, every train ride has its stop.",
       download_title: "Available on iOS & Android",
       download_subtitle: "Download Wawagon for free and meet someone special today.",
       appstore_sub: "Download on the",
@@ -54,9 +54,9 @@
         "Notre algorithme repère autour de vous les personnes dont l’objectif se rapproche le plus du vôtre. Si l’envie est réciproque, c’est un match !",
       board_departures: "DÉPARTS",
       board_arrivals: "ARRIVÉES",
-      step3_title: "Profitez du temps imparti",
+      step3_title: "Profitez du trajet",
       step3_text:
-        "Selon vos objectifs, un compte à rebours se lance. Discutez et organisez votre rencontre avant la fin du temps, car chaque trajet a son arrêt.",
+        "Chaque match s’accompagne d’un temps pensé selon vos objectifs. Prenez le temps de discuter et d’organiser votre rencontre en chemin, après tout, chaque trajet a son arrêt.",
       download_title: "Disponible sur iOS et Android",
       download_subtitle: "Téléchargez Wawagon gratuitement et faites une belle rencontre dès aujourd'hui.",
       appstore_sub: "Télécharger dans",
