@@ -577,7 +577,7 @@ body.drawer-open {
 
 .step-card__sketch {
   margin-top: auto;
-  padding-top: 4px;
+  padding-top: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -585,7 +585,7 @@ body.drawer-open {
 }
 
 .ticket-croquis {
-  width: 116px;
+  width: 176px;
   max-width: 100%;
   height: auto;
   display: block;
