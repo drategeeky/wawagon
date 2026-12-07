@@ -10,7 +10,7 @@
       nav_download: "Download",
       headline: "You don’t need to catch a train to meet someone special.",
       description:
-        "Wawagon is the dating app designed for real connections, without the awkward rush. Discover people around you, spark genuine conversations, and let the right encounter happen naturally — right from your phone.",
+        "Meeting your soulmate on a train is a timeless cliché for a reason. It isn’t random luck — it’s the setup: a spirit of adventure, overlapping paths, and a ticking clock before your stop. By recreating those exact ingredients, Wawagon brings that train-encounter magic to your everyday life. No ticket required.",
       scroll_label: "Get the app",
       how_title: "How it works?",
       step1_title: "Create your profile",
@@ -41,7 +41,7 @@
       nav_download: "Télécharger",
       headline: "Pas besoin de prendre le train pour faire une belle rencontre.",
       description:
-        "Wawagon est l'application de rencontre pensée pour des connexions sincères, sans précipitation. Découvrez des personnes près de chez vous, engagez des conversations authentiques et laissez la bonne rencontre opérer naturellement.",
+        "Rencontrer son âme sœur dans un train est un cliché intemporel, et ce n’est pas un hasard. Ce n’est pas de la chance, c’est l’alchimie du moment : un esprit d’aventure, des chemins qui se croisent et le compte à rebours avant le prochain arrêt. En recréant ces ingrédients, Wawagon apporte la magie d’une rencontre en train dans votre quotidien. Sans billet nécessaire.",
       scroll_label: "Télécharger l'application",
       how_title: "Comment ça marche ?",
       step1_title: "Créez votre profil",
