@@ -18,7 +18,7 @@
         "Every new search starts with a goal: pick what you’re looking for in the moment. After all, you wouldn’t hop on a train without a destination in mind, right?",
       step2_title: "Cross paths nearby",
       step2_text:
-        "Our algorithm connects you with people nearby who share the closest goal to yours. If the feeling is mutual, it’s a match!",
+        "Our algorithm finds people nearby whose goal aligns closest with yours. Check out their profile, feel their vibe, and if the like is mutual, it’s a match!",
       board_departures: "DEPARTURES",
       board_arrivals: "ARRIVALS",
       step3_title: "Enjoy the ride",
@@ -51,7 +51,7 @@
         "Chaque nouvelle recherche commence par un objectif : choisissez ce dont vous avez envie sur le moment. Après tout, on ne monte pas dans un train sans destination en tête, non ?",
       step2_title: "Croisez les bons chemins",
       step2_text:
-        "Notre algorithme repère autour de vous les personnes dont l’objectif se rapproche le plus du vôtre. Si l’envie est réciproque, c’est un match !",
+        "Notre algorithme repère autour de vous les personnes dont l’objectif se rapproche le plus du vôtre. Découvrez leur profil, ressentez leur vibe, et si le like est réciproque, c’est un match !",
       board_departures: "DÉPARTS",
       board_arrivals: "ARRIVÉES",
       step3_title: "Profitez du trajet",
