@@ -584,7 +584,8 @@ body.drawer-open {
   color: rgba(38, 16, 20, 0.68);
 }
 
-.ticket-croquis {
+.ticket-croquis,
+.step-croquis {
   width: 176px;
   max-width: 100%;
   height: auto;
