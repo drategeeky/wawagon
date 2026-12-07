@@ -15,7 +15,7 @@
       how_title: "How it works?",
       step1_title: "Set your destination",
       step1_text:
-        "Each time you want to search for people around you, you set a goal for that search. After all, you wouldn’t hop on a train without a destination in mind, right?",
+        "Every new search starts with a goal: pick what you’re looking for in the moment. After all, you wouldn’t hop on a train without a destination in mind, right?",
       step2_title: "Cross paths nearby",
       step2_text:
         "Our algorithm connects you with people nearby who share the closest goal to yours. If the feeling is mutual, it’s a match!",
@@ -48,7 +48,7 @@
       how_title: "Comment ça marche ?",
       step1_title: "Choisissez votre destination",
       step1_text:
-        "À chaque fois que vous voulez chercher des personnes autour de vous, vous définissez un objectif pour cette recherche. Après tout, on ne monte pas dans un train sans destination en tête, non ?",
+        "Chaque nouvelle recherche commence par un objectif : choisissez ce dont vous avez envie sur le moment. Après tout, on ne monte pas dans un train sans destination en tête, non ?",
       step2_title: "Croisez les bons chemins",
       step2_text:
         "Notre algorithme repère autour de vous les personnes dont l’objectif se rapproche le plus du vôtre. Si l’envie est réciproque, c’est un match !",
