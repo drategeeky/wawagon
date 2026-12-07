@@ -577,15 +577,15 @@ body.drawer-open {
 
 .step-card__sketch {
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--brand-red);
+  color: rgba(38, 16, 20, 0.68);
 }
 
 .ticket-croquis {
-  width: 176px;
+  width: 116px;
   max-width: 100%;
   height: auto;
   display: block;
