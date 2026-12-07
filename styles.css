@@ -575,6 +575,22 @@ body.drawer-open {
   color: var(--ink-secondary);
 }
 
+.step-card__sketch {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-red);
+}
+
+.ticket-croquis {
+  width: 176px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* Download Section */
 .download-title {
   margin: 0 0 16px;
