@@ -498,17 +498,21 @@ body.drawer-open {
 }
 
 .scroll-cue svg {
-  width: 17px;
-  height: 17px;
-  animation: gentleBounce 2.2s ease-in-out infinite;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.3;
+  will-change: transform;
+  animation: gentleBounce 1.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
 @keyframes gentleBounce {
   0%, 100% {
-    transform: translateY(0);
+    transform: translate3d(0, -2px, 0);
+    opacity: 0.72;
   }
   50% {
-    transform: translateY(3px);
+    transform: translate3d(0, 4.5px, 0);
+    opacity: 1;
   }
 }
 
