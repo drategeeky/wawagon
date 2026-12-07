@@ -23,7 +23,7 @@
       board_arrivals: "ARRIVALS",
       step3_title: "Enjoy the ride",
       step3_text:
-        "Each match comes with its own window of time, shaped around your goals. Take a moment to chat and plan to meet along the way, after all, every train ride has its stop.",
+        "Each match comes with its own window of time, shaped around your goals. Before time is up, take a moment to chat and plan to meet along the way, after all, every train ride has its stop.",
       download_title: "Available on iOS & Android",
       download_subtitle: "Download Wawagon for free and meet someone special today.",
       appstore_sub: "Download on the",
@@ -56,7 +56,7 @@
       board_arrivals: "ARRIVÉES",
       step3_title: "Profitez du trajet",
       step3_text:
-        "Chaque match s’accompagne d’un temps pensé selon vos objectifs. Prenez le temps de discuter et d’organiser votre rencontre en chemin, après tout, chaque trajet a son arrêt.",
+        "Chaque match s’accompagne d’un temps pensé selon vos objectifs. Avant la fin du temps, prenez un moment pour discuter et organiser votre rencontre en chemin, après tout, chaque trajet a son arrêt.",
       download_title: "Disponible sur iOS et Android",
       download_subtitle: "Téléchargez Wawagon gratuitement et faites une belle rencontre dès aujourd'hui.",
       appstore_sub: "Télécharger dans",
