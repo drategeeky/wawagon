@@ -13,15 +13,15 @@
         "Meeting your soulmate on a train is a timeless cliché for a reason. It isn’t random luck, it’s the setup: a spirit of adventure, overlapping paths, and a ticking clock before your stop. By recreating those exact ingredients, Wawagon brings that train-encounter magic to your everyday life. No ticket required.",
       scroll_label: "Get the app",
       how_title: "How it works?",
-      step1_title: "Create your profile",
+      step1_title: "Set your destination",
       step1_text:
-        "Share who you are in a few minutes with your best photos, a short bio, and what makes you tick. No endless forms, just the real you.",
-      step2_title: "Discover people nearby",
+        "Before you start exploring people around you, choose your goal. After all, you wouldn’t hop on a train without a destination in mind.",
+      step2_title: "Cross paths nearby",
       step2_text:
-        "Browse genuine profiles around you at your own pace. When the feeling is mutual, Wawagon connects you instantly so nobody misses a chance.",
-      step3_title: "Chat and meet up",
+        "Our algorithm connects you with people nearby who share the closest goal to yours. If the feeling is mutual, it’s a match!",
+      step3_title: "Beat the clock",
       step3_text:
-        "Break the ice naturally with simple, pressure-free messaging, then take your conversation offline whenever you’re both ready.",
+        "Every match comes with a timer tailored to your goals. Chat and plan your meetup before time runs out, because every train ride has its stop.",
       download_title: "Available on iOS & Android",
       download_subtitle: "Download Wawagon for free and meet someone special today.",
       appstore_sub: "Download on the",
@@ -44,15 +44,15 @@
         "Rencontrer son âme sœur dans un train est un cliché intemporel, et pour une bonne raison. Ce n’est pas un hasard, c’est le contexte : un esprit d’aventure, des chemins qui se croisent et le compte à rebours avant votre arrêt. En recréant ces ingrédients, Wawagon apporte la magie d’une rencontre en train dans votre quotidien. Sans billet nécessaire.",
       scroll_label: "Télécharger l'application",
       how_title: "Comment ça marche ?",
-      step1_title: "Créez votre profil",
+      step1_title: "Choisissez votre destination",
       step1_text:
-        "Présentez-vous en quelques minutes avec vos plus belles photos, une courte bio et ce qui vous fait vibrer. Pas de formulaires interminables, juste vous.",
-      step2_title: "Découvrez qui est autour de vous",
+        "Avant de découvrir qui se trouve autour de vous, définissez votre objectif. Après tout, on ne monte pas dans un train sans destination en tête.",
+      step2_title: "Croisez les bons chemins",
       step2_text:
-        "Parcourez des profils authentiques près de chez vous, à votre rythme. Quand l'envie est réciproque, Wawagon vous met en relation instantanément.",
-      step3_title: "Discutez et rencontrez-vous",
+        "Notre algorithme repère autour de vous les personnes dont l’objectif se rapproche le plus du vôtre. Si l’envie est réciproque, c’est un match !",
+      step3_title: "Profitez du temps imparti",
       step3_text:
-        "Brisez la glace naturellement grâce à une messagerie simple et sans pression, puis poursuivez la conversation en vrai dès que vous êtes prêts.",
+        "Selon vos objectifs, un compte à rebours se lance. Discutez et organisez votre rencontre avant la fin du temps, car chaque trajet a son arrêt.",
       download_title: "Disponible sur iOS et Android",
       download_subtitle: "Téléchargez Wawagon gratuitement et faites une belle rencontre dès aujourd'hui.",
       appstore_sub: "Télécharger dans",
