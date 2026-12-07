@@ -276,109 +276,96 @@
             </p>
             <div class="step-card__sketch" aria-hidden="true">
               <svg class="step-croquis" viewBox="0 0 180 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Ground line -->
+                <!-- Overhead suspension rods -->
                 <path
-                  d="M14 73 L166 73"
-                  stroke="currentColor"
-                  stroke-width="1.65"
-                  stroke-linecap="round"
-                />
-                <!-- Left & right classical European station wings -->
-                <path
-                  d="M24 73 L24 39 L54 39 M126 39 L156 39 L156 73"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <!-- Slight mansard/cornice rooflines on wings -->
-                <path
-                  d="M21 39 L26 32 L54 32 M126 32 L154 32 L159 39"
-                  stroke="currentColor"
-                  stroke-width="1.4"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  opacity="0.82"
-                />
-                <!-- Arched windows on left wing -->
-                <path
-                  d="M31 73 L31 53 A4 4 0 0 1 39 53 L39 73 M44 73 L44 53 A4 4 0 0 1 52 53 L52 73"
-                  stroke="currentColor"
-                  stroke-width="1.35"
-                  stroke-linecap="round"
-                  opacity="0.72"
-                />
-                <!-- Arched windows on right wing -->
-                <path
-                  d="M128 73 L128 53 A4 4 0 0 1 136 53 L136 73 M141 73 L141 53 A4 4 0 0 1 149 53 L149 73"
-                  stroke="currentColor"
-                  stroke-width="1.35"
-                  stroke-linecap="round"
-                  opacity="0.72"
-                />
-                <!-- Grand central Beaux-Arts arched train-shed facade -->
-                <path
-                  d="M54 73 L54 44 C54 22 70 13 90 13 C110 13 126 22 126 44 L126 73"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <!-- Inner glass arch rim -->
-                <path
-                  d="M59 46 C59 27 72 19 90 19 C108 19 121 27 121 46"
-                  stroke="currentColor"
-                  stroke-width="1.25"
-                  stroke-linecap="round"
-                  opacity="0.6"
-                />
-                <!-- Delicate roof crest finial -->
-                <path
-                  d="M90 13 L90 7.5 M87.5 10 L92.5 10"
-                  stroke="currentColor"
-                  stroke-width="1.4"
-                  stroke-linecap="round"
-                  opacity="0.8"
-                />
-                <!-- Radiating glass-canopy iron ribs -->
-                <path
-                  d="M59 44 L78 36 M121 44 L102 36 M66 28 L82 32 M114 28 L98 32"
-                  stroke="currentColor"
-                  stroke-width="1.15"
-                  stroke-linecap="round"
-                  opacity="0.45"
-                />
-                <!-- Iconic round European station clock -->
-                <circle cx="90" cy="34" r="9" stroke="currentColor" stroke-width="1.6" />
-                <path
-                  d="M90 34 L90 29 M90 34 L94 36"
+                  d="M44 4 L44 14 M136 4 L136 14 M38 4 L50 4 M130 4 L142 4"
                   stroke="currentColor"
                   stroke-width="1.5"
                   stroke-linecap="round"
-                  stroke-linejoin="round"
+                  opacity="0.72"
                 />
-                <!-- Horizontal entablature beam below the glass arch -->
-                <path
-                  d="M54 47 L126 47"
+                <!-- Main hanging station board frame -->
+                <rect
+                  x="10"
+                  y="14"
+                  width="160"
+                  height="64"
+                  rx="5"
                   stroke="currentColor"
-                  stroke-width="1.4"
-                  stroke-linecap="round"
-                  opacity="0.75"
+                  stroke-width="1.65"
                 />
-                <!-- Central grand entrance arch + flanking side arches -->
+                <!-- Header divider & center column split -->
                 <path
-                  d="M78 73 L78 58 A12 10 0 0 1 102 58 L102 73"
+                  d="M10 30 L170 30 M90 14 L90 78"
                   stroke="currentColor"
-                  stroke-width="1.55"
-                  stroke-linecap="round"
+                  stroke-width="1.35"
+                  opacity="0.7"
                 />
-                <path
-                  d="M62 73 L62 60 A4.5 4.5 0 0 1 71 60 L71 73 M109 73 L109 60 A4.5 4.5 0 0 1 118 60 L118 73"
-                  stroke="currentColor"
-                  stroke-width="1.3"
-                  stroke-linecap="round"
-                  opacity="0.68"
-                />
+                <!-- Column titles (bilingual EN/FR) -->
+                <text
+                  x="50"
+                  y="24.5"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-family="Plus Jakarta Sans, sans-serif"
+                  font-size="7.2"
+                  font-weight="700"
+                  letter-spacing="0.8"
+                  data-i18n="board_departures"
+                >DEPARTURES</text>
+                <text
+                  x="130"
+                  y="24.5"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-family="Plus Jakarta Sans, sans-serif"
+                  font-size="7.2"
+                  font-weight="700"
+                  letter-spacing="0.8"
+                  data-i18n="board_arrivals"
+                >ARRIVALS</text>
+
+                <!-- Left column: Departures split-flap rows -->
+                <g stroke="currentColor" stroke-linecap="round">
+                  <!-- Row 1 -->
+                  <rect x="17" y="36" width="18" height="9" rx="1.5" stroke-width="1.2" opacity="0.75" />
+                  <path d="M17 40.5 L35 40.5" stroke-width="0.75" opacity="0.4" />
+                  <path d="M40 40.5 L68 40.5" stroke-width="1.45" opacity="0.78" />
+                  <rect x="74" y="36.5" width="9" height="8" rx="1.5" stroke-width="1.15" opacity="0.65" />
+
+                  <!-- Row 2 -->
+                  <rect x="17" y="49.5" width="18" height="9" rx="1.5" stroke-width="1.2" opacity="0.75" />
+                  <path d="M17 54 L35 54" stroke-width="0.75" opacity="0.4" />
+                  <path d="M40 54 L63 54" stroke-width="1.45" opacity="0.68" />
+                  <rect x="74" y="50" width="9" height="8" rx="1.5" stroke-width="1.15" opacity="0.65" />
+
+                  <!-- Row 3 -->
+                  <rect x="17" y="63" width="18" height="9" rx="1.5" stroke-width="1.2" opacity="0.75" />
+                  <path d="M17 67.5 L35 67.5" stroke-width="0.75" opacity="0.4" />
+                  <path d="M40 67.5 L66 67.5" stroke-width="1.45" opacity="0.6" />
+                  <rect x="74" y="63.5" width="9" height="8" rx="1.5" stroke-width="1.15" opacity="0.65" />
+                </g>
+
+                <!-- Right column: Arrivals split-flap rows -->
+                <g stroke="currentColor" stroke-linecap="round">
+                  <!-- Row 1 -->
+                  <rect x="97" y="36" width="18" height="9" rx="1.5" stroke-width="1.2" opacity="0.75" />
+                  <path d="M97 40.5 L115 40.5" stroke-width="0.75" opacity="0.4" />
+                  <path d="M120 40.5 L146 40.5" stroke-width="1.45" opacity="0.78" />
+                  <rect x="154" y="36.5" width="9" height="8" rx="1.5" stroke-width="1.15" opacity="0.65" />
+
+                  <!-- Row 2 -->
+                  <rect x="97" y="49.5" width="18" height="9" rx="1.5" stroke-width="1.2" opacity="0.75" />
+                  <path d="M97 54 L115 54" stroke-width="0.75" opacity="0.4" />
+                  <path d="M120 54 L149 54" stroke-width="1.45" opacity="0.68" />
+                  <rect x="154" y="50" width="9" height="8" rx="1.5" stroke-width="1.15" opacity="0.65" />
+
+                  <!-- Row 3 -->
+                  <rect x="97" y="63" width="18" height="9" rx="1.5" stroke-width="1.2" opacity="0.75" />
+                  <path d="M97 67.5 L115 67.5" stroke-width="0.75" opacity="0.4" />
+                  <path d="M120 67.5 L143 67.5" stroke-width="1.45" opacity="0.6" />
+                  <rect x="154" y="63.5" width="9" height="8" rx="1.5" stroke-width="1.15" opacity="0.65" />
+                </g>
               </svg>
             </div>
           </li>

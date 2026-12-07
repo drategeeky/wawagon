@@ -19,6 +19,8 @@
       step2_title: "Cross paths nearby",
       step2_text:
         "Our algorithm connects you with people nearby who share the closest goal to yours. If the feeling is mutual, it’s a match!",
+      board_departures: "DEPARTURES",
+      board_arrivals: "ARRIVALS",
       step3_title: "Beat the clock",
       step3_text:
         "Every match comes with a timer tailored to your goals. Chat and plan your meetup before time runs out, because every train ride has its stop.",
@@ -50,6 +52,8 @@
       step2_title: "Croisez les bons chemins",
       step2_text:
         "Notre algorithme repère autour de vous les personnes dont l’objectif se rapproche le plus du vôtre. Si l’envie est réciproque, c’est un match !",
+      board_departures: "DÉPARTS",
+      board_arrivals: "ARRIVÉES",
       step3_title: "Profitez du temps imparti",
       step3_text:
         "Selon vos objectifs, un compte à rebours se lance. Discutez et organisez votre rencontre avant la fin du temps, car chaque trajet a son arrêt.",
