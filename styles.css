@@ -125,8 +125,9 @@ body.drawer-open {
 
 .banner__logo {
   display: block;
-  height: 44px;
+  height: 36px;
   width: auto;
+  max-width: 100%;
   user-select: none;
 }
 
@@ -354,7 +355,7 @@ body.drawer-open {
 }
 
 .drawer__logo {
-  height: 34px;
+  height: 28px;
   width: auto;
 }
 
@@ -796,7 +797,9 @@ body.drawer-open {
   }
 
   .banner__logo {
-    height: 34px;
+    height: 26px;
+    max-width: min(168px, 46vw);
+    object-fit: contain;
   }
 
   .hamburger {
