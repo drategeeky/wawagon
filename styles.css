@@ -103,19 +103,27 @@ body.drawer-open {
   min-width: 0;
 }
 
-/* Inversed Logo (Pure White Wagon on Solid Red Banner) */
+/* Inversed Logo (Only Wagon Icon Clickable + Wordmark Beside It) */
+.banner__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
 .banner__logo-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 10px;
+  padding: 4px 6px;
   border-radius: 12px;
   text-decoration: none;
+  flex-shrink: 0;
   transition: transform 0.22s var(--ease-out), opacity 0.2s ease;
 }
 
 .banner__logo-link:hover {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .banner__logo-link:focus-visible {
@@ -123,11 +131,19 @@ body.drawer-open {
   outline-offset: 4px;
 }
 
-.banner__logo {
+.banner__logo-icon {
   display: block;
-  height: 36px;
+  height: 44px;
   width: auto;
-  max-width: 100%;
+  user-select: none;
+}
+
+.banner__wordmark {
+  display: block;
+  height: 27px;
+  width: auto;
+  margin-top: 4px;
+  pointer-events: none;
   user-select: none;
 }
 
@@ -796,10 +812,21 @@ body.drawer-open {
     gap: 8px;
   }
 
-  .banner__logo {
-    height: 26px;
-    max-width: min(168px, 46vw);
-    object-fit: contain;
+  .banner__brand {
+    gap: 6px;
+  }
+
+  .banner__logo-link {
+    padding: 3px 4px;
+  }
+
+  .banner__logo-icon {
+    height: 32px;
+  }
+
+  .banner__wordmark {
+    height: 19px;
+    margin-top: 3px;
   }
 
   .hamburger {
